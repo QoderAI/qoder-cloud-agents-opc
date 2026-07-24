@@ -5,8 +5,8 @@ $python = $null
 foreach ($candidate in @("py", "python3", "python")) {
     try {
         if ($candidate -eq "py") {
-            & py -3.11 -c "import sys; raise SystemExit(sys.version_info < (3, 11))" 2>$null
-            if ($LASTEXITCODE -eq 0) { $python = @("py", "-3.11"); break }
+            & py -3 -c "import sys; raise SystemExit(sys.version_info < (3, 11))" 2>$null
+            if ($LASTEXITCODE -eq 0) { $python = @("py", "-3"); break }
         } else {
             & $candidate -c "import sys; raise SystemExit(sys.version_info < (3, 11))" 2>$null
             if ($LASTEXITCODE -eq 0) { $python = @($candidate); break }
