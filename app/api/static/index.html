@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Operra</title>
+<script>
+  (() => {
+    const raw = localStorage.getItem('operra_theme') || 'system';
+    const saved = ['system', 'light', 'dark'].includes(raw) ? raw : 'system';
+    const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.themeMode = saved;
+    document.documentElement.dataset.theme = saved === 'system' ? (dark ? 'dark' : 'light') : saved;
+  })();
+</script>
+<link rel="icon" href="/static/assets/logo-mark.png?v=2"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css?v=aurora18"/>
+<link rel="stylesheet" href="/static/outcome.css?v=2"/>
+<link rel="stylesheet" href="/static/adaptive.css?v=5"/>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand" onclick="go('#/')" role="button" title="回首页">
+      <img class="mark" src="/static/assets/logo-mark.png?v=2" width="32" height="32" alt="" aria-hidden="true"/>
+      <div class="brand-txt">
+        <span class="name">Operra</span>
+        <span class="slogan">One person, like a whole team.</span>
+      </div>
+    </div>
+    <nav class="crumbs" id="crumbs"></nav>
+    <div class="spacer"></div>
+    <button id="updateBadge" class="tb-btn update-badge" onclick="openUpdateCenter()" hidden aria-label="有新版本可用"><span>有更新</span></button>
+    <button class="tb-btn feedback-btn" onclick="openFeedback('')" title="反馈 / 报告问题"><span data-i18n="反馈">反馈</span></button>
+    <button class="tb-btn icon help-btn" onclick="go('#/about')" title="Operra 如何运作" aria-label="Operra 如何运作"></button>
+    <button class="tb-btn icon settings-btn" onclick="openSettings()" title="设置" aria-label="设置"></button>
+  </header>
+
+  <main id="app"><!-- 路由视图渲染处 --></main>
+
+  <!-- Oopz 永久浮窗（可拖拽；拖动由 JS 接管，点击=呼出） -->
+  <button id="xoFab" class="xo-fab" title="呼出Oopz（可拖动）" aria-label="呼出Oopz" aria-expanded="false" aria-controls="xoPanel">
+    <span class="xo-ava"></span>
+  </button>
+  <section id="xoPanel" class="xo-panel" aria-hidden="true">
+    <div class="xo-head" id="xoHead">
+      <span class="xo-ava sm"></span>
+      <div class="xo-id"><b id="xoName">Oopz</b>
+        <button class="xo-ctx" onclick="toggleXoCtxMenu(event)" aria-label="切换会话" title="切换会话"><span id="xoCtxLabel" data-i18n="工作台">工作台</span> <span class="xo-ctx-caret">▾</span></button>
+      </div>
+      <button class="xo-session" id="xoSessionBtn" onclick="toggleXoSessionMenu(event)" aria-label="管理当前上下文的会话">新会话 ▾</button>
+      <button class="icon-btn xo-session-new" onclick="newXoSession(event)" aria-label="新建会话" title="新建会话">＋</button>
+      <div class="spacer"></div>
+      <span class="xo-kbd" title="呼出 / 收起 Oopz"><kbd>⌘K</kbd></span>
+      <button class="icon-btn" onclick="toggleXo()" aria-label="收起"></button>
+      <div class="xo-ctx-menu" id="xoCtxMenu" style="display:none"></div>
+      <div class="xo-session-menu" id="xoSessionMenu" style="display:none"></div>
+    </div>
+    <div class="xo-scroll" id="xoScroll"></div>
+    <div class="xo-composer">
+      <div class="xo-attach" id="xoAttach"></div>
+      <div class="xo-composer-row">
+        <button class="xo-attach-btn" onclick="document.getElementById('xoFileInput').click()" title="上传参考文件或技能包（.zip，可多选）" aria-label="上传文件"></button>
+        <input type="file" id="xoFileInput" multiple style="display:none" onchange="xoPickFiles(event)"/>
+        <textarea id="xoInput" rows="1" data-i18n-ph="对 Oopz 说…" placeholder="对 Oopz 说…"></textarea>
+        <button class="send-btn" id="xoSend" onclick="xoSend()" aria-label="发送"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 通用弹窗（新建项目 / 新建任务） -->
+  <div class="scrim" id="scrim" onclick="if(event.target.id==='scrim')closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-head"><h3 id="modalTitle"></h3><button type="button" class="icon-btn" onclick="closeModal()" aria-label="关闭"></button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot" hidden></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+  <script src="/static/icons.js?v=aurora17"></script>
+  <script src="/static/onboarding.js?v=2"></script>
+  <script src="/static/app.js?v=aurora33"></script>
+  <script src="/static/artifact-history.js?v=2"></script>
+</body>
+</html>
